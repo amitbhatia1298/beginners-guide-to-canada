@@ -9,8 +9,8 @@ backend:
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-site_url: https://beginnersguidetocanada.ca
-display_url: https://beginnersguidetocanada.ca
+site_url: https://www.beginnersguidetocanada.ca
+display_url: https://www.beginnersguidetocanada.ca
 
 # Keep publishing explicit: editors can save drafts and review before publishing.
 publish_mode: editorial_workflow
