@@ -5,11 +5,15 @@ backend:
   base_url: "https://bg2c-github-auth.amitbhatia1298.workers.dev"
   auth_endpoint: auth
 
+# Uploaded media is stored in the repository and served by Cloudflare Pages.
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
 site_url: https://www.beginnersguidetocanada.ca
 display_url: https://www.beginnersguidetocanada.ca
+
+# Keep publishing explicit: editors can save drafts and review before publishing.
+publish_mode: editorial_workflow
 
 collections:
   - name: "articles"
@@ -19,10 +23,23 @@ collections:
     slug: "{{slug}}"
     extension: "md"
     format: "frontmatter"
+    sortable_fields: ["date", "title", "category"]
+    view_filters:
+      - label: "Immigration"
+        field: "category"
+        pattern: "Immigration & Permanent Residence"
+      - label: "Work & Careers"
+        field: "category"
+        pattern: "Work & Careers"
     fields:
       - label: "Title"
         name: "title"
         widget: "string"
+      - label: "URL slug"
+        name: "url_slug"
+        widget: "string"
+        required: false
+        hint: "Keep the existing slug when updating a published article to preserve its URL."
       - label: "Publish Date"
         name: "date"
         widget: "datetime"
@@ -44,9 +61,30 @@ collections:
         name: "image"
         widget: "image"
         required: false
+      - label: "Featured Image Alt Text"
+        name: "image_alt"
+        widget: "string"
+        required: false
+      - label: "Featured Image Caption"
+        name: "image_caption"
+        widget: "string"
+        required: false
       - label: "Summary"
         name: "description"
         widget: "text"
+      - label: "SEO Title"
+        name: "seo_title"
+        widget: "string"
+        required: false
+      - label: "Primary Keyword"
+        name: "primary_keyword"
+        widget: "string"
+        required: false
+      - label: "Secondary Keywords"
+        name: "secondary_keywords"
+        widget: "list"
+        required: false
       - label: "Article Content"
         name: "body"
         widget: "markdown"
+        hint: "Use the image button in the editor toolbar to upload and insert images within the article. Uploaded files are saved to images/uploads."
